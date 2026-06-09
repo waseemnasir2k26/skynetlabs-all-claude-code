@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fanout-ship task list",
+  "type": "object",
+  "required": ["repo", "base_branch", "parent_issue", "integration_branch", "tasks"],
+  "properties": {
+    "repo": { "type": "string", "description": "owner/name on GitHub" },
+    "base_branch": { "type": "string", "description": "e.g. main, mobile_main_dev, develop" },
+    "parent_issue": { "type": "integer" },
+    "integration_branch": { "type": "string", "description": "e.g. issue-373-integration" },
+    "test_cmd": { "type": "string", "description": "e.g. npm test, pytest, ./gradlew test" },
+    "tasks": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["title", "scope", "files", "blast_radius", "acceptance"],
+        "properties": {
+          "child_issue": { "type": "integer", "description": "fill after gh issue create" },
+          "title": { "type": "string", "description": "Phase N: <name>" },
+          "scope": { "type": "string", "description": "2-4 sentences: what + why + where" },
+          "files": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "absolute file paths from repo root"
+          },
+          "blast_radius": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "method count, LOC est, or 1-10 vibes scale"
+          },
+          "acceptance": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "testable criteria"
+          },
+          "test_scenarios": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "device/manual test bullets for PR body"
+          },
+          "slug": { "type": "string", "description": "branch slug, kebab-case" }
+        }
+      }
+    }
+  }
+}

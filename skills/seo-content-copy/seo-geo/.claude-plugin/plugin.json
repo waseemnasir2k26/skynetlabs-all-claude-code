@@ -1,0 +1,56 @@
+{
+  "id": "seo-geo-claude-skills",
+  "name": "seo-geo-claude-skills",
+  "version": "8.0.0",
+  "description": "20 SEO and GEO skills plus 12 commands with prompt-based hook automation, three-tier memory, and protocol-layer gates for content quality, domain trust, entity truth, and campaign memory. Tool-agnostic, works with or without integrations.",
+  "author": {
+    "name": "Aaron He Zhu",
+    "email": "hello@zhuhe.io",
+    "url": "https://github.com/aaron-he-zhu"
+  },
+  "homepage": "https://github.com/aaron-he-zhu/seo-geo-claude-skills",
+  "repository": "https://github.com/aaron-he-zhu/seo-geo-claude-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "seo",
+    "geo",
+    "content-optimization",
+    "search-engine-optimization",
+    "generative-engine-optimization",
+    "ai-citation",
+    "core-eeat",
+    "cite",
+    "keyword-research",
+    "technical-seo",
+    "content-writing",
+    "schema-markup",
+    "rank-tracking",
+    "backlink-analysis"
+  ],
+  "commands": [
+    "./commands/"
+  ],
+  "skills": [
+    "./research/competitor-analysis",
+    "./research/content-gap-analysis",
+    "./research/keyword-research",
+    "./research/serp-analysis",
+    "./build/geo-content-optimizer",
+    "./build/meta-tags-optimizer",
+    "./build/schema-markup-generator",
+    "./build/seo-content-writer",
+    "./optimize/content-refresher",
+    "./optimize/internal-linking-optimizer",
+    "./optimize/on-page-seo-auditor",
+    "./optimize/technical-seo-checker",
+    "./monitor/alert-manager",
+    "./monitor/backlink-analyzer",
+    "./monitor/performance-reporter",
+    "./monitor/rank-tracker",
+    "./cross-cutting/content-quality-auditor",
+    "./cross-cutting/domain-authority-auditor",
+    "./cross-cutting/entity-optimizer",
+    "./cross-cutting/memory-management"
+  ],
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,11 @@
+# Drop your photos here.
+# Pick via `python _pick-next.py` from PROFESSIONAL/ — never by eye.
+# Mark used in rotation log after the pack ships.
+# See references/image-rotation-rule.md
+#
+# Default avatars referenced by data.json:
+#   _avatars/IMG_2742.jpg  (carousel c1 — Claude Code)
+#   _avatars/IMG_2745.jpg  (carousel c2 — AEO Pivot)
+#   _avatars/IMG_2747.jpg  (carousel c3 — Kill SaaS)
+#   _avatars/IMG_2748.jpg  (carousel c4 — 1-Man Agency)
+#   _avatars/IMG_2749.jpg  (carousel c5 — Vibe Code)

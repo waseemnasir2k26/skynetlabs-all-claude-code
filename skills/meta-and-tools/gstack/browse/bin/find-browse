@@ -1,0 +1,32 @@
+#!/bin/bash
+# Shim: delegates to compiled find-browse binary, falls back to basic discovery.
+# The compiled binary adds version checking and META signal support.
+# Cross-platform: tries unsuffixed (macOS/Linux) then .exe (Windows / Git-Bash / MSYS).
+DIR="$(cd "$(dirname "$0")/.." && pwd)/dist"
+for candidate in "$DIR/find-browse" "$DIR/find-browse.exe"; do
+  if test -x "$candidate" || test -f "$candidate"; then
+    exec "$candidate" "$@"
+  fi
+done
+# Fallback: basic discovery (no version check). Probe each well-known root for
+# either the unsuffixed POSIX binary or the .exe Windows build.
+fallback_resolve() {
+  local root="$1"
+  for name in browse browse.exe; do
+    local p="$root/.claude/skills/gstack/browse/dist/$name"
+    if test -x "$p" || test -f "$p"; then
+      echo "$p"
+      return 0
+    fi
+  done
+  return 1
+}
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null)
+if [ -n "$ROOT" ] && fallback_resolve "$ROOT"; then
+  exit 0
+elif fallback_resolve "$HOME"; then
+  exit 0
+else
+  echo "ERROR: browse binary not found. Run: cd <skill-dir> && ./setup" >&2
+  exit 1
+fi

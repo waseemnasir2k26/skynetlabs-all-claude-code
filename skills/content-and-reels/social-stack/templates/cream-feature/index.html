@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cream Feature Card — SkynetLabs</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #2a2a2a;
+        font-family: "Inter", sans-serif;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+      }
+      .dl {
+        padding: 13px 30px;
+        background: #0d5c45;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .dl:hover {
+        opacity: 0.9;
+      }
+      .note {
+        color: #888;
+        font-size: 13px;
+        max-width: 1080px;
+        text-align: center;
+        line-height: 1.5;
+      }
+
+      .card {
+        --cream: #f6f1e6;
+        --ink: #15302a;
+        --emerald: #0d5c45;
+        --gold: #b08338;
+        width: 1080px;
+        height: 1350px;
+        background: var(--cream);
+        color: var(--ink);
+        position: relative;
+        overflow: hidden;
+        padding: 72px 72px 0;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(var(--emerald) 1px, transparent 1px),
+          linear-gradient(90deg, var(--emerald) 1px, transparent 1px);
+        background-size: 54px 54px;
+        opacity: 0.03;
+        pointer-events: none;
+      }
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand {
+        font-family: "Fraunces";
+        font-weight: 600;
+        font-size: 26px;
+        color: var(--emerald);
+        letter-spacing: 0.5px;
+      }
+      .brand b {
+        color: var(--ink);
+      }
+      .badge {
+        background: var(--emerald);
+        color: var(--cream);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        padding: 9px 18px;
+        border-radius: 30px;
+        text-transform: uppercase;
+      }
+
+      .kick {
+        margin-top: 64px;
+        font-family: "Inter";
+        font-weight: 700;
+        font-size: 19px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .h {
+        font-family: "Fraunces";
+        font-weight: 900;
+        font-size: 118px;
+        line-height: 0.9;
+        margin-top: 14px;
+        letter-spacing: -2px;
+      }
+      .h em {
+        font-style: italic;
+        color: var(--emerald);
+      }
+      .lead {
+        font-family: "Fraunces";
+        font-weight: 400;
+        font-size: 33px;
+        line-height: 1.38;
+        color: #3a4f47;
+        margin-top: 26px;
+        max-width: 880px;
+      }
+      .lead strong {
+        color: var(--emerald);
+        font-weight: 600;
+      }
+
+      .mid {
+        display: flex;
+        gap: 34px;
+        margin-top: 48px;
+        align-items: stretch;
+      }
+      .photo {
+        width: 430px;
+        height: 430px;
+        flex-shrink: 0;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 5px solid #fff;
+        box-shadow: 0 18px 40px rgba(13, 92, 69, 0.22);
+        position: relative;
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+      .photo .cap {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(13, 48, 42, 0.85));
+        color: var(--cream);
+        font-size: 18px;
+        font-weight: 600;
+        padding: 40px 22px 16px;
+      }
+      .why {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 20px;
+      }
+      .w {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .w .ico {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: var(--emerald);
+        color: var(--cream);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        flex-shrink: 0;
+        font-weight: 800;
+      }
+      .w .t b {
+        font-family: "Inter";
+        font-weight: 800;
+        font-size: 23px;
+        color: var(--ink);
+        display: block;
+      }
+      .w .t span {
+        font-size: 18px;
+        color: #5a6f66;
+        line-height: 1.3;
+        display: block;
+        margin-top: 2px;
+      }
+
+      .imp {
+        position: absolute;
+        bottom: 128px;
+        left: 72px;
+        right: 72px;
+        background: var(--ink);
+        color: var(--cream);
+        border-radius: 18px;
+        padding: 30px 36px;
+      }
+      .imp .lbl {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        color: #7fcbb0;
+        text-transform: uppercase;
+      }
+      .imp p {
+        font-family: "Fraunces";
+        font-size: 27px;
+        line-height: 1.35;
+        margin-top: 8px;
+        font-weight: 400;
+      }
+      .imp p b {
+        color: #a9d8c6;
+        font-weight: 600;
+      }
+
+      .foot {
+        position: absolute;
+        bottom: 52px;
+        left: 72px;
+        right: 72px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .foot .who {
+        font-family: "Fraunces";
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .foot .who span {
+        color: var(--emerald);
+      }
+      .foot .url {
+        font-family: "Inter";
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--gold);
+      }
+      #stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="note">
+      Edit copy in the <b>DATA</b> array below (or <code>data.json</code>).
+      Reliable PNG export = run <code>node render.js</code> (headless). The
+      in-page ⬇ button only works when served over http:// — on file:// the
+      canvas is tainted by local images and download is blocked.
+    </div>
+    <div id="stage"></div>
+
+    <script>
+      /* ===== EDIT HERE — one object per card ===== */
+      const DATA = [
+        {
+          slug: "opus48-cream-cafe",
+          brandLight: "Skynet", // light-weight first word
+          brandBold: "Labs", // bold second word
+          badge: "New · 2026",
+          kick: "Anthropic Model Drop",
+          headline: "Claude <em>Opus 4.8</em>", // wrap accent word in <em>
+          lead: "The most capable Claude yet — and the first I run like a <strong>whole team from your local café.</strong>",
+          photo: "_photos/sample-cafe.jpg",
+          photoCap: "Shipping from your city · one founder, one fleet",
+          features: [
+            {
+              ico: "∞",
+              title: "1M Token Context",
+              sub: "My whole codebase + business in one mind. Nothing forgotten.",
+            },
+            {
+              ico: "⚡",
+              title: "Fast Mode",
+              sub: "Full Opus intelligence — now at speed. Zero tradeoff.",
+            },
+            {
+              ico: "⛓",
+              title: "Agent Workflows",
+              sub: "Fan out 16 sub-agents, verify, synthesize — deterministically.",
+            },
+            {
+              ico: "↗",
+              title: "Jan 2026 Knowledge",
+              sub: "Freshest Claude 4.X. Knows today's stack.",
+            },
+          ],
+          impLabel: "Why it matters",
+          importance:
+            "This is the line between <b>using AI</b> and <b>commanding it.</b> A solo founder now out-ships a 20-person team — not with more hours, but with more agents.",
+          name: "Your Name",
+          handle: "· @your-agency",
+          urls: "example.com&nbsp;&nbsp;·&nbsp;&nbsp;your-personal-site.com",
+        },
+      ];
+      /* =========================================== */
+
+      function render(d) {
+        const feats = d.features
+          .map(
+            (f) =>
+              `<div class="w"><div class="ico">${f.ico}</div><div class="t"><b>${f.title}</b><span>${f.sub}</span></div></div>`,
+          )
+          .join("");
+        return `<div class="card" id="${d.slug}">
+    <div class="top">
+      <div class="brand"><b>${d.brandLight}</b>${d.brandBold}</div>
+      <div class="badge">${d.badge}</div>
+    </div>
+    <div class="kick">${d.kick}</div>
+    <div class="h">${d.headline}</div>
+    <div class="lead">${d.lead}</div>
+    <div class="mid">
+      <div class="photo"><img src="${d.photo}" crossorigin="anonymous"><div class="cap">${d.photoCap}</div></div>
+      <div class="why">${feats}</div>
+    </div>
+    <div class="imp"><div class="lbl">${d.impLabel}</div><p>${d.importance}</p></div>
+    <div class="foot"><div class="who">${d.name} <span>${d.handle}</span></div><div class="url">${d.urls}</div></div>
+  </div>`;
+      }
+
+      const stage = document.getElementById("stage");
+      // Try external data.json (http:// only), else use inline DATA
+      fetch("data.json")
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((j) => build(j))
+        .catch(() => build(DATA));
+
+      function build(cards) {
+        cards.forEach((d) => {
+          stage.insertAdjacentHTML("beforeend", render(d));
+          const btn = document.createElement("button");
+          btn.className = "dl";
+          btn.textContent = "⬇ Download " + d.slug + ".png";
+          btn.onclick = () => grab(d.slug);
+          stage.appendChild(btn);
+        });
+      }
+      function grab(id) {
+        html2canvas(document.getElementById(id), {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#f6f1e6",
+          width: 1080,
+          height: 1350,
+        }).then((c) => {
+          const a = document.createElement("a");
+          a.download = id + ".png";
+          a.href = c.toDataURL("image/png");
+          a.click();
+        });
+      }
+    </script>
+  </body>
+</html>

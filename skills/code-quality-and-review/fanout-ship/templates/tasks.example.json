@@ -1,0 +1,90 @@
+{
+  "repo": "yourhandle/wp-rest-control-system",
+  "base_branch": "main",
+  "parent_issue": 42,
+  "integration_branch": "issue-42-integration",
+  "test_cmd": "composer test",
+  "tasks": [
+    {
+      "title": "Phase 2: HMAC auth middleware",
+      "scope": "Add HMAC signature verification + replay protection (nonce + timestamp window) to all REST endpoints. Reject requests outside 60s window or with reused nonce.",
+      "files": [
+        "src/Auth/HmacMiddleware.php",
+        "src/Auth/NonceStore.php",
+        "tests/Auth/HmacMiddlewareTest.php"
+      ],
+      "blast_radius": 3,
+      "acceptance": [
+        "Valid HMAC accepted",
+        "Invalid HMAC rejected with 401",
+        "Replay (same nonce twice) rejected",
+        "Stale request (>60s) rejected"
+      ],
+      "test_scenarios": [
+        "POST /endpoint with valid HMAC → 200",
+        "POST /endpoint with tampered body → 401",
+        "POST /endpoint with old timestamp → 401"
+      ],
+      "slug": "hmac-auth"
+    },
+    {
+      "title": "Phase 3: Site posts endpoint",
+      "scope": "Implement GET/POST/PUT/DELETE /sites endpoints for managing WordPress posts via REST.",
+      "files": [
+        "src/Controllers/PostsController.php",
+        "tests/Controllers/PostsControllerTest.php"
+      ],
+      "blast_radius": 4,
+      "acceptance": [
+        "CRUD operations work",
+        "Auth middleware applied",
+        "Pagination works"
+      ],
+      "test_scenarios": [
+        "GET /sites/posts paginated",
+        "POST /sites/posts creates draft",
+        "DELETE removes post"
+      ],
+      "slug": "posts-endpoint"
+    },
+    {
+      "title": "Phase 4: Theme upload endpoint",
+      "scope": "POST /sites/themes accepts ZIP, validates, installs via WP_Upgrader. Replaces theme ZIP manual upload.",
+      "files": [
+        "src/Controllers/ThemesController.php",
+        "src/Services/ThemeInstaller.php",
+        "tests/Controllers/ThemesControllerTest.php"
+      ],
+      "blast_radius": 5,
+      "acceptance": [
+        "Valid ZIP installs",
+        "Invalid ZIP rejected",
+        "Existing theme overwritten with flag"
+      ],
+      "test_scenarios": [
+        "Upload my-theme.zip → installed + activated",
+        "Upload corrupt zip → 400"
+      ],
+      "slug": "theme-upload"
+    },
+    {
+      "title": "Phase 5: Plugin install endpoint",
+      "scope": "POST /sites/plugins for plugin install + activate via WP_Upgrader.",
+      "files": [
+        "src/Controllers/PluginsController.php",
+        "tests/Controllers/PluginsControllerTest.php"
+      ],
+      "blast_radius": 4,
+      "acceptance": [
+        "Plugin installs from URL",
+        "Plugin installs from ZIP upload",
+        "Activation toggles work"
+      ],
+      "test_scenarios": [
+        "Install Akismet by slug → success",
+        "Upload custom plugin zip → installed"
+      ],
+      "slug": "plugin-install"
+    }
+  ]
+}

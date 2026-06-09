@@ -1,0 +1,40 @@
+[
+  {
+    "slug": "opus48-cream-cafe",
+    "brandLight": "Skynet",
+    "brandBold": "Labs",
+    "badge": "New · 2026",
+    "kick": "Anthropic Model Drop",
+    "headline": "Claude <em>Opus 4.8</em>",
+    "lead": "The most capable Claude yet — and the first I run like a <strong>whole team from your local café.</strong>",
+    "photo": "_photos/sample-cafe.jpg",
+    "photoCap": "Shipping from your city · one founder, one fleet",
+    "features": [
+      {
+        "ico": "∞",
+        "title": "1M Token Context",
+        "sub": "My whole codebase + business in one mind. Nothing forgotten."
+      },
+      {
+        "ico": "⚡",
+        "title": "Fast Mode",
+        "sub": "Full Opus intelligence — now at speed. Zero tradeoff."
+      },
+      {
+        "ico": "⛓",
+        "title": "Agent Workflows",
+        "sub": "Fan out 16 sub-agents, verify, synthesize — deterministically."
+      },
+      {
+        "ico": "↗",
+        "title": "Jan 2026 Knowledge",
+        "sub": "Freshest Claude 4.X. Knows today's stack."
+      }
+    ],
+    "impLabel": "Why it matters",
+    "importance": "This is the line between <b>using AI</b> and <b>commanding it.</b> A solo founder now out-ships a 20-person team — not with more hours, but with more agents.",
+    "name": "Your Name",
+    "handle": "· @your-agency",
+    "urls": "example.com&nbsp;&nbsp;·&nbsp;&nbsp;your-personal-site.com"
+  }
+]

@@ -1,0 +1,1554 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Carousel Cream + Rust, 5 carousels x 6 slides (Industry Pack)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <style>
+      :root {
+        --cream: #f2ebe0;
+        --cream-deep: #e8dfd0;
+        --rust: #c4502e;
+        --rust-dark: #a23a1f;
+        --ink: #1f1b17;
+        --ink-soft: #3a332c;
+        --gray: #8c8479;
+        --term-bg: #1a1614;
+        --term-fg: #e8dfcf;
+        --term-dim: #8c8479;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        background: #0b0a09;
+        color: var(--cream);
+        font-family: "Inter", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        padding: clamp(16px, 3vw, 32px) clamp(12px, 3vw, 28px) 80px;
+        min-height: 100vh;
+      }
+
+      /* ============ PAGE CHROME ============ */
+      .page-head {
+        max-width: 1320px;
+        margin: 0 auto 24px;
+        padding: 0 4px;
+      }
+      .page-head h1 {
+        font-family: "Archivo Black", sans-serif;
+        font-size: clamp(24px, 3.6vw, 40px);
+        letter-spacing: -0.5px;
+        line-height: 1.05;
+        color: #fff;
+        margin-bottom: 8px;
+      }
+      .page-head p {
+        color: #8c8479;
+        font-size: clamp(12px, 1.4vw, 14px);
+        line-height: 1.55;
+        max-width: 780px;
+      }
+      .page-head code {
+        background: #1f1b17;
+        padding: 2px 6px;
+        border-radius: 3px;
+        color: #e8dfcf;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+      }
+
+      /* ============ TABS ============ */
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        max-width: 1320px;
+        margin: 24px auto 24px;
+        padding: 0 4px;
+      }
+      .tab {
+        appearance: none;
+        border: 0;
+        font: inherit;
+        padding: 12px 18px;
+        min-height: 44px;
+        background: #1f1b17;
+        color: #c4b79e;
+        border: 1px solid #3a332c;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        transition: all 0.15s;
+        font-family: "Inter", sans-serif;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .tab:hover {
+        background: #2a2520;
+        color: #fff;
+      }
+      .tab[aria-selected="true"] {
+        background: var(--rust);
+        color: #fff;
+        border-color: var(--rust);
+      }
+      .tab .num {
+        opacity: 0.65;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+      }
+
+      /* ============ BULK BAR ============ */
+      .bulk-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        max-width: 1320px;
+        margin: 0 auto 24px;
+        padding: 14px 18px;
+        background: #161412;
+        border: 1px solid #2a2520;
+        border-radius: 8px;
+      }
+      .bulk-bar .meta {
+        color: #8c8479;
+        font-size: 12px;
+        font-family: "JetBrains Mono", monospace;
+        line-height: 1.5;
+      }
+      .bulk-bar .meta b {
+        color: var(--rust);
+      }
+      .bulk-bar .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        appearance: none;
+        border: 0;
+        font: inherit;
+        padding: 12px 18px;
+        min-height: 44px;
+        background: var(--rust);
+        color: #fff;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        font-family: "Inter", sans-serif;
+      }
+      .btn:hover {
+        background: var(--rust-dark);
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .btn.secondary {
+        background: #1f1b17;
+        color: #e8dfcf;
+        border: 1px solid #3a332c;
+      }
+      .btn.secondary:hover {
+        background: #2a2520;
+      }
+
+      /* ============ CAROUSELS ============ */
+      .carousel {
+        display: none;
+        max-width: 1320px;
+        margin: 0 auto;
+      }
+      .carousel.active {
+        display: block;
+      }
+      .carousel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+        padding: 16px 20px;
+        background: #161412;
+        border: 1px solid #2a2520;
+        border-radius: 8px;
+      }
+      .carousel-head h2 {
+        font-family: "Archivo Black", sans-serif;
+        font-size: clamp(15px, 2vw, 18px);
+        color: #fff;
+        letter-spacing: 0.5px;
+        line-height: 1.2;
+      }
+      .carousel-head .meta {
+        color: #8c8479;
+        font-size: 11.5px;
+        margin-top: 4px;
+        font-family: "JetBrains Mono", monospace;
+        line-height: 1.5;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+        gap: clamp(20px, 2.5vw, 32px);
+        justify-content: center;
+      }
+
+      /* ============ CARD WRAP (page-side preview, scaled) ============ */
+      .card-wrap {
+        position: relative;
+        width: 100%;
+        max-width: 540px;
+        margin: 0 auto;
+      }
+      .card-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1080 / 1350;
+        background: var(--cream);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      }
+      .card-frame .num-badge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 50;
+        padding: 5px 10px;
+        background: rgba(15, 14, 12, 0.78);
+        color: #c4b79e;
+        border-radius: 4px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        backdrop-filter: blur(4px);
+        pointer-events: none;
+      }
+      .card-frame .kind-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 50;
+        padding: 5px 10px;
+        background: rgba(196, 80, 46, 0.92);
+        color: #fff;
+        border-radius: 4px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        pointer-events: none;
+      }
+      .card-scale {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1350px;
+        transform-origin: top left;
+        /* scale set by JS = wrap.width / 1080 */
+      }
+
+      /* ============ PER-CARD FOOTER (controls outside frame) ============ */
+      .card-footer {
+        margin-top: 12px;
+        padding: 12px 14px;
+        background: #161412;
+        border: 1px solid #2a2520;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .card-footer .label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: #8c8479;
+        letter-spacing: 0.5px;
+      }
+      .btn-dl {
+        appearance: none;
+        border: 0;
+        font: inherit;
+        padding: 10px 14px;
+        min-height: 44px;
+        background: var(--rust);
+        color: #fff;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        font-family: "Inter", sans-serif;
+      }
+      .btn-dl:hover {
+        background: var(--rust-dark);
+      }
+      .btn-dl:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* ============ CARD CONTENT (1080x1350, preview AND export) ============ */
+      /* Pixel-perfect fixed sizes inside .card-content. NO clamp() / vw here. */
+      .card-content {
+        width: 1080px;
+        height: 1350px;
+        background: var(--cream);
+        position: relative;
+        font-family: "Inter", sans-serif;
+        color: var(--ink);
+        overflow: hidden;
+      }
+      .card-content::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'><g stroke='%23A89E8C' stroke-width='0.6' fill='none' opacity='0.55'><path d='M0 40 L60 40 L60 0'/><path d='M100 0 L100 80 L170 80 L170 220'/><path d='M0 120 L80 120 L80 160 L150 160'/><path d='M40 220 L40 180 L0 180'/><path d='M180 0 L180 30 L220 30'/><path d='M180 110 L220 110'/><path d='M30 0 L30 20'/><path d='M130 220 L130 200 L100 200'/></g><g fill='%23A89E8C' opacity='0.6'><circle cx='60' cy='40' r='2'/><circle cx='100' cy='80' r='2'/><circle cx='170' cy='80' r='2'/><circle cx='80' cy='120' r='2'/><circle cx='80' cy='160' r='2'/><circle cx='150' cy='160' r='2'/><circle cx='40' cy='180' r='2'/><circle cx='180' cy='30' r='2'/></g></svg>");
+        background-size: 340px 340px;
+        opacity: 0.4;
+        pointer-events: none;
+      }
+      .card-inner {
+        position: relative;
+        z-index: 2;
+        padding: 64px 72px 56px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .tag-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        color: var(--ink-soft);
+        letter-spacing: 1.5px;
+        font-weight: 700;
+      }
+      .section-tag {
+        margin-top: 60px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        color: var(--rust);
+        letter-spacing: 3px;
+        font-weight: 700;
+      }
+      .section-tag.big {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 48px;
+        letter-spacing: 1px;
+        margin-top: 36px;
+        color: var(--ink);
+      }
+      .section-tag.big .num {
+        color: var(--rust);
+      }
+
+      .headline {
+        font-family: "Archivo Black", sans-serif;
+        font-size: 104px;
+        line-height: 0.92;
+        letter-spacing: -2.5px;
+        margin-top: 28px;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .headline.sm {
+        font-size: 88px;
+      }
+      .headline.xs {
+        font-size: 72px;
+      }
+      .headline .accent {
+        color: var(--rust);
+      }
+      .subhead {
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        font-size: 22px;
+        line-height: 1.45;
+        color: var(--ink-soft);
+        margin-top: 36px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        max-width: 900px;
+      }
+
+      .terminal-wrap {
+        margin-top: auto;
+        position: relative;
+      }
+      .terminal-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        color: var(--rust);
+        font-weight: 700;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .terminal-label::before {
+        content: "*";
+        color: var(--rust);
+        font-size: 22px;
+      }
+      .terminal {
+        background: var(--term-bg);
+        border-radius: 18px;
+        padding: 32px 40px 36px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 22px;
+        line-height: 1.65;
+        color: var(--term-fg);
+        position: relative;
+        box-shadow: 0 8px 0 rgba(31, 27, 23, 0.06);
+      }
+      .terminal .lights {
+        display: flex;
+        gap: 9px;
+        margin-bottom: 22px;
+      }
+      .terminal .lights span {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .terminal .lights span:nth-child(1) {
+        background: #ff5f56;
+      }
+      .terminal .lights span:nth-child(2) {
+        background: #ffbd2e;
+      }
+      .terminal .lights span:nth-child(3) {
+        background: #27c93f;
+      }
+      .terminal .ln {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .terminal .prompt {
+        color: var(--rust);
+        font-weight: 700;
+      }
+      .terminal .arrow {
+        color: #c4b79e;
+      }
+      .terminal .ok {
+        color: #27c93f;
+        font-weight: 700;
+      }
+      .terminal .bad {
+        color: #ff5f56;
+        font-weight: 700;
+      }
+      .terminal .dim {
+        color: var(--term-dim);
+      }
+
+      .mascot {
+        position: absolute;
+        right: -12px;
+        bottom: 8px;
+        width: 170px;
+        height: auto;
+        z-index: 3;
+      }
+      .mascot.lg {
+        width: 200px;
+        right: 0;
+        bottom: 0;
+      }
+
+      .bottom {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        bottom: 48px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .handle {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 20px;
+        color: var(--ink);
+        font-weight: 700;
+      }
+      .avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--cream);
+        box-shadow: 0 0 0 1px #c4b79e;
+        flex-shrink: 0;
+      }
+      .avatar.empty {
+        background: #c4b79e;
+        display: inline-block;
+      }
+      .verified {
+        color: #3b82f6;
+        font-size: 18px;
+      }
+      .dots {
+        display: flex;
+        gap: 8px;
+        position: absolute;
+        left: 50%;
+        bottom: 60px;
+        transform: translateX(-50%);
+      }
+      .dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #c4b79e;
+        opacity: 0.7;
+      }
+      .dots span.on {
+        background: var(--rust);
+        opacity: 1;
+        width: 24px;
+        border-radius: 4px;
+      }
+
+      .swipe {
+        position: absolute;
+        right: 64px;
+        bottom: 72px;
+        font-family: "Archivo Black", sans-serif;
+        font-size: 22px;
+        color: var(--rust);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .swipe svg {
+        width: 34px;
+        height: 34px;
+      }
+
+      .cta-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 38px;
+      }
+      .cta-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 26px;
+        background: var(--ink);
+        color: var(--cream);
+        border-radius: 12px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        width: fit-content;
+        max-width: 100%;
+      }
+      .cta-pill .k {
+        color: var(--rust);
+      }
+      .cta-pill .kw {
+        color: var(--rust);
+        font-weight: 700;
+      }
+      .cta-pill.alt {
+        background: var(--rust);
+        color: #fff;
+      }
+      .cta-pill.alt .k {
+        color: #ffd9c9;
+      }
+      .cta-pill.alt .kw {
+        color: #ffd9c9;
+      }
+
+      /* ============ EXPORT HOST (offscreen, exact 1080x1350) ============ */
+      .export-host {
+        position: fixed;
+        left: -99999px;
+        top: 0;
+        width: 1080px;
+        height: 1350px;
+        pointer-events: none;
+      }
+      .card-export {
+        position: relative;
+        width: 1080px;
+        height: 1350px;
+      }
+
+      /* ============ ERROR / EMPTY STATES ============ */
+      .empty {
+        padding: 48px;
+        text-align: center;
+        color: #8c8479;
+        font-size: 14px;
+        border: 1px dashed #3a332c;
+        border-radius: 12px;
+        background: #161412;
+        grid-column: 1 / -1;
+      }
+      .error {
+        max-width: 760px;
+        margin: 60px auto;
+        padding: 24px;
+        background: #1a0e0e;
+        border: 1px solid #4a2222;
+        border-radius: 8px;
+        color: #e0533d;
+      }
+
+      .footer {
+        margin: 48px auto 0;
+        max-width: 1320px;
+        font-size: 12px;
+        color: #8c8479;
+        line-height: 1.6;
+        padding: 0 4px;
+      }
+
+      /* ============ RESPONSIVE BREAKPOINTS ============ */
+      @media (max-width: 1024px) {
+        .cards {
+          grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(100%, 300px), 1fr)
+          );
+        }
+      }
+      @media (max-width: 768px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .card-wrap {
+          max-width: 100%;
+        }
+        .tab {
+          font-size: 10.5px;
+          padding: 10px 12px;
+        }
+        .carousel-head {
+          padding: 14px 16px;
+        }
+      }
+      @media (max-width: 480px) {
+        body {
+          padding: 14px 10px 60px;
+        }
+        .bulk-bar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .bulk-bar .actions {
+          flex-direction: column;
+        }
+        .btn,
+        .btn-dl {
+          width: 100%;
+        }
+      }
+      @media (max-width: 360px) {
+        .page-head h1 {
+          font-size: 22px;
+        }
+        .tabs {
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="page-head">
+      <h1>Carousel Cream + Rust, 5 carousels x 6 slides</h1>
+      <p>
+        Tenfoldmarc-style editorial cream + rust + circuit pattern + robot
+        mascot. Archivo Black headlines, Inter body, JetBrains Mono terminal.
+        Tabs switch carousels above. Each card exports at exact
+        <code>1080x1350</code> via html2canvas. Edit copy in
+        <code>data.json</code>. Bulk download grabs all 30 PNGs as a zip.
+      </p>
+    </header>
+
+    <div
+      class="tabs"
+      id="tabs"
+      role="tablist"
+      aria-label="Carousel filter"
+    ></div>
+
+    <div class="bulk-bar">
+      <div class="meta">
+        Pack: <b id="packCount">0</b> cards &nbsp;.&nbsp; Export:
+        <b>1080x1350</b> &nbsp;.&nbsp; Pattern: <b>5 x 6</b>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" id="reload" type="button">
+          Reload data.json
+        </button>
+        <button class="btn" id="zipAll" type="button">
+          Download all 30 (zip)
+        </button>
+      </div>
+    </div>
+
+    <main id="root" aria-live="polite"></main>
+
+    <div id="export-host" class="export-host" aria-hidden="true"></div>
+
+    <!-- shared SVG defs (mascot + gradient) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="rg" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#D8623C" />
+          <stop offset="1" stop-color="#A23A1F" />
+        </linearGradient>
+        <symbol id="bot-point" viewBox="0 0 200 240">
+          <line
+            x1="100"
+            y1="22"
+            x2="100"
+            y2="42"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+          <circle cx="100" cy="18" r="6" fill="#C4502E" />
+          <rect
+            x="55"
+            y="42"
+            width="90"
+            height="70"
+            rx="10"
+            fill="url(#rg)"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+          <circle
+            cx="80"
+            cy="74"
+            r="8"
+            fill="#3DEDF5"
+            stroke="#1F1B17"
+            stroke-width="2"
+          />
+          <circle
+            cx="120"
+            cy="74"
+            r="8"
+            fill="#3DEDF5"
+            stroke="#1F1B17"
+            stroke-width="2"
+          />
+          <rect x="78" y="94" width="44" height="6" fill="#1F1B17" />
+          <rect x="92" y="112" width="16" height="8" fill="#1F1B17" />
+          <rect
+            x="50"
+            y="120"
+            width="100"
+            height="92"
+            rx="8"
+            fill="url(#rg)"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+          <rect
+            x="70"
+            y="140"
+            width="60"
+            height="42"
+            rx="4"
+            fill="#A23A1F"
+            stroke="#1F1B17"
+            stroke-width="2"
+          />
+          <circle cx="86" cy="161" r="4" fill="#FFD93D" />
+          <circle cx="100" cy="161" r="4" fill="#27C93F" />
+          <circle cx="114" cy="161" r="4" fill="#3DEDF5" />
+          <rect
+            x="30"
+            y="126"
+            width="20"
+            height="62"
+            rx="4"
+            fill="url(#rg)"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+          <rect
+            x="150"
+            y="98"
+            width="14"
+            height="34"
+            rx="3"
+            fill="url(#rg)"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+          <rect
+            x="148"
+            y="80"
+            width="18"
+            height="22"
+            rx="3"
+            fill="url(#rg)"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+          <circle
+            cx="157"
+            cy="78"
+            r="6"
+            fill="#A23A1F"
+            stroke="#1F1B17"
+            stroke-width="2"
+          />
+        </symbol>
+        <symbol id="bot-laptop" viewBox="0 0 200 240">
+          <line
+            x1="100"
+            y1="22"
+            x2="100"
+            y2="42"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+          <circle cx="100" cy="18" r="6" fill="#C4502E" />
+          <rect
+            x="55"
+            y="42"
+            width="90"
+            height="70"
+            rx="10"
+            fill="url(#rg)"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+          <circle
+            cx="80"
+            cy="74"
+            r="8"
+            fill="#3DEDF5"
+            stroke="#1F1B17"
+            stroke-width="2"
+          />
+          <circle
+            cx="120"
+            cy="74"
+            r="8"
+            fill="#3DEDF5"
+            stroke="#1F1B17"
+            stroke-width="2"
+          />
+          <rect x="78" y="94" width="44" height="6" fill="#1F1B17" />
+          <rect x="92" y="112" width="16" height="8" fill="#1F1B17" />
+          <rect
+            x="50"
+            y="120"
+            width="100"
+            height="80"
+            rx="8"
+            fill="url(#rg)"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+          <rect
+            x="70"
+            y="140"
+            width="60"
+            height="36"
+            rx="4"
+            fill="#A23A1F"
+            stroke="#1F1B17"
+            stroke-width="2"
+          />
+          <rect x="40" y="190" width="120" height="14" rx="2" fill="#1F1B17" />
+          <rect
+            x="50"
+            y="172"
+            width="100"
+            height="22"
+            rx="2"
+            fill="#3A332C"
+            stroke="#1F1B17"
+            stroke-width="2"
+          />
+          <rect
+            x="58"
+            y="178"
+            width="84"
+            height="10"
+            fill="#3DEDF5"
+            opacity=".7"
+          />
+          <rect
+            x="30"
+            y="150"
+            width="20"
+            height="40"
+            rx="4"
+            fill="url(#rg)"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+          <rect
+            x="150"
+            y="150"
+            width="20"
+            height="40"
+            rx="4"
+            fill="url(#rg)"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+        </symbol>
+        <symbol id="bot-cross" viewBox="0 0 200 240">
+          <line
+            x1="100"
+            y1="22"
+            x2="100"
+            y2="42"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+          <circle cx="100" cy="18" r="6" fill="#C4502E" />
+          <rect
+            x="55"
+            y="42"
+            width="90"
+            height="70"
+            rx="10"
+            fill="url(#rg)"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+          <circle
+            cx="80"
+            cy="74"
+            r="8"
+            fill="#3DEDF5"
+            stroke="#1F1B17"
+            stroke-width="2"
+          />
+          <circle
+            cx="120"
+            cy="74"
+            r="8"
+            fill="#3DEDF5"
+            stroke="#1F1B17"
+            stroke-width="2"
+          />
+          <rect x="78" y="94" width="44" height="6" fill="#1F1B17" />
+          <rect x="92" y="112" width="16" height="8" fill="#1F1B17" />
+          <rect
+            x="50"
+            y="120"
+            width="100"
+            height="92"
+            rx="8"
+            fill="url(#rg)"
+            stroke="#1F1B17"
+            stroke-width="3"
+          />
+          <rect
+            x="70"
+            y="140"
+            width="60"
+            height="42"
+            rx="4"
+            fill="#A23A1F"
+            stroke="#1F1B17"
+            stroke-width="2"
+          />
+          <circle cx="86" cy="161" r="4" fill="#FFD93D" />
+          <circle cx="100" cy="161" r="4" fill="#27C93F" />
+          <circle cx="114" cy="161" r="4" fill="#3DEDF5" />
+          <rect
+            x="42"
+            y="138"
+            width="60"
+            height="14"
+            rx="3"
+            fill="url(#rg)"
+            stroke="#1F1B17"
+            stroke-width="3"
+            transform="rotate(-18 72 145)"
+          />
+          <rect
+            x="100"
+            y="138"
+            width="60"
+            height="14"
+            rx="3"
+            fill="url(#rg)"
+            stroke="#1F1B17"
+            stroke-width="3"
+            transform="rotate(18 130 145)"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <footer class="footer">
+      <p>
+        Quality gates: no em-dashes, no fake claims, photos picked via
+        <code>python _pick-next.py</code>. Card content stays at fixed 1080x1350
+        px for pixel-perfect export. Page chrome scales with
+        <code>clamp()</code>. Tested at 360 / 480 / 768 / 1024 / 1440.
+      </p>
+    </footer>
+
+    <script>
+      (() => {
+        /* ===== STATE ===== */
+        let DATA = null;
+        let HANDLE = "@yourhandle";
+        const tabsEl = document.getElementById("tabs");
+        const root = document.getElementById("root");
+        const exportHost = document.getElementById("export-host");
+        const reloadBtn = document.getElementById("reload");
+        const zipAllBtn = document.getElementById("zipAll");
+        const packCountEl = document.getElementById("packCount");
+
+        /* ===== HELPERS ===== */
+        function escapeHtml(s) {
+          return String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        }
+        function escapeAttr(s) {
+          return escapeHtml(s).replace(/`/g, "&#96;");
+        }
+
+        // Render a headline line with safe interpolation.
+        // Custom token <accent>...</accent> -> <span class="accent">...</span>
+        function renderHeadlineLine(line) {
+          if (line == null) return "";
+          let s = String(line);
+          // Split into accent vs plain segments
+          const parts = [];
+          const re = /<accent>([\s\S]*?)<\/accent>/g;
+          let last = 0,
+            m;
+          while ((m = re.exec(s)) !== null) {
+            if (m.index > last)
+              parts.push({ type: "plain", text: s.slice(last, m.index) });
+            parts.push({ type: "accent", text: m[1] });
+            last = m.index + m[0].length;
+          }
+          if (last < s.length)
+            parts.push({ type: "plain", text: s.slice(last) });
+          return parts
+            .map((p) =>
+              p.type === "accent"
+                ? `<span class="accent">${escapeHtml(p.text)}</span>`
+                : escapeHtml(p.text),
+            )
+            .join("");
+        }
+        // CTA value supports <kw>KEYWORD</kw> -> highlighted keyword
+        function renderCtaValue(line) {
+          if (line == null) return "";
+          const s = String(line);
+          const parts = [];
+          const re = /<kw>([\s\S]*?)<\/kw>/g;
+          let last = 0,
+            m;
+          while ((m = re.exec(s)) !== null) {
+            if (m.index > last)
+              parts.push({ type: "plain", text: s.slice(last, m.index) });
+            parts.push({ type: "kw", text: m[1] });
+            last = m.index + m[0].length;
+          }
+          if (last < s.length)
+            parts.push({ type: "plain", text: s.slice(last) });
+          return parts
+            .map((p) =>
+              p.type === "kw"
+                ? `<span class="kw">${escapeHtml(p.text)}</span>`
+                : escapeHtml(p.text),
+            )
+            .join("");
+        }
+
+        function renderTermLine(t) {
+          if (!t) return "";
+          const v = escapeHtml(t.v ?? "");
+          switch (t.k) {
+            case "prompt":
+              return `<span class="prompt">$</span> ${v}`;
+            case "arrow":
+              return `<span class="arrow">-&gt;</span> ${v}`;
+            case "ok":
+              return `<span class="ok">[OK]</span> ${v}`;
+            case "bad":
+              return `<span class="bad">[X]</span> ${v}`;
+            case "dim":
+              return `<span class="dim">${v}</span>`;
+            default:
+              return v;
+          }
+        }
+
+        /* ===== LOAD ===== */
+        async function load() {
+          root.innerHTML = '<div class="empty">Loading data.json...</div>';
+          try {
+            const res = await fetch("data.json?ts=" + Date.now(), {
+              cache: "no-store",
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            DATA = await res.json();
+            HANDLE = DATA && DATA.handle ? DATA.handle : HANDLE;
+            validate();
+            render();
+          } catch (err) {
+            root.innerHTML = `<div class="error">Could not load <code>data.json</code>. Serve via <code>python -m http.server</code> (file:// blocks fetch).<br><small>${escapeHtml(err.message)}</small></div>`;
+          }
+        }
+
+        function validate() {
+          if (!DATA || !Array.isArray(DATA.carousels)) {
+            console.warn("Expected DATA.carousels array");
+            return;
+          }
+          if (DATA.carousels.length !== 5)
+            console.warn("Expected 5 carousels, got", DATA.carousels.length);
+          DATA.carousels.forEach((c) => {
+            if (!Array.isArray(c.slides) || c.slides.length !== 6) {
+              console.warn(
+                `Carousel ${c.id} should have 6 slides, got`,
+                c.slides ? c.slides.length : "none",
+              );
+            }
+          });
+        }
+
+        /* ===== BUILD CARD CONTENT (used for both preview + export) ===== */
+        function buildCardContent(carousel, slide, idx, total) {
+          const dotsHtml = Array.from(
+            { length: total },
+            (_, i) => `<span class="${i === idx ? "on" : ""}"></span>`,
+          ).join("");
+          const pageNum =
+            String(idx + 1).padStart(2, "0") +
+            " / " +
+            String(total).padStart(2, "0");
+          let body = "";
+
+          if (slide.kind === "hero") {
+            body = `
+        <div class="tag-row">
+          <span>${escapeHtml(HANDLE)}</span>
+          <span>${escapeHtml(pageNum)}</span>
+        </div>
+        <div class="section-tag">${escapeHtml(slide.tag || "")}</div>
+        <h1 class="headline">${(slide.headline || []).map((l) => `<div>${renderHeadlineLine(l)}</div>`).join("")}</h1>
+        <p class="subhead">${escapeHtml(slide.sub || "")}</p>
+        <div class="terminal-wrap">
+          ${slide.label ? `<div class="terminal-label">${escapeHtml(slide.label)}</div>` : ""}
+          <div class="terminal">
+            <div class="lights"><span></span><span></span><span></span></div>
+            ${(slide.term || []).map((t) => `<div class="ln">${renderTermLine(t)}</div>`).join("")}
+          </div>
+          <svg class="mascot" aria-hidden="true"><use href="#${escapeAttr(slide.bot || "bot-point")}"/></svg>
+        </div>`;
+          } else if (slide.kind === "trick") {
+            body = `
+        <div class="tag-row">
+          <span>${escapeHtml(HANDLE)}</span>
+          <span>${escapeHtml(pageNum)}</span>
+        </div>
+        <div class="section-tag big">TRICK <span class="num">${escapeHtml(slide.n || "")}</span></div>
+        <h1 class="headline sm">${(slide.headline || []).map((l) => `<div>${renderHeadlineLine(l)}</div>`).join("")}</h1>
+        <p class="subhead">${escapeHtml(slide.sub || "")}</p>
+        <div class="terminal-wrap">
+          ${slide.label ? `<div class="terminal-label">${escapeHtml(slide.label)}</div>` : ""}
+          <div class="terminal">
+            <div class="lights"><span></span><span></span><span></span></div>
+            ${(slide.term || []).map((t) => `<div class="ln">${renderTermLine(t)}</div>`).join("")}
+          </div>
+          <svg class="mascot" aria-hidden="true"><use href="#${escapeAttr(slide.bot || "bot-point")}"/></svg>
+        </div>`;
+          } else if (slide.kind === "cta") {
+            const ctas = (slide.ctas || [])
+              .map((x, i) => {
+                const isLast = i === slide.ctas.length - 1;
+                return `<div class="cta-pill ${isLast ? "alt" : ""}"><span class="k">${escapeHtml(x.k || "")}</span> <span>${renderCtaValue(x.v || "")}</span></div>`;
+              })
+              .join("");
+            body = `
+        <div class="tag-row">
+          <span>${escapeHtml(HANDLE)}</span>
+          <span>${escapeHtml(pageNum)}</span>
+        </div>
+        <div class="section-tag">${escapeHtml(slide.tag || "")}</div>
+        <h1 class="headline sm">${(slide.headline || []).map((l) => `<div>${renderHeadlineLine(l)}</div>`).join("")}</h1>
+        <p class="subhead">${escapeHtml(slide.sub || "")}</p>
+        <div class="cta-stack">${ctas}</div>
+        <svg class="mascot lg" aria-hidden="true" style="position:absolute;right:64px;bottom:120px;width:170px"><use href="#${escapeAttr(slide.bot || "bot-point")}"/></svg>`;
+          }
+
+          const isLast = idx === total - 1;
+          const swipe = !isLast
+            ? `<div class="swipe">SWIPE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>`
+            : "";
+
+          const handleText = HANDLE.replace(/^@/, "");
+          const avatarSrc = carousel.avatar || "";
+          const avatarBlock = avatarSrc
+            ? `<img src="${escapeAttr(avatarSrc)}" class="avatar" crossorigin="anonymous" alt="" onerror="this.classList.add('empty');this.removeAttribute('src')">`
+            : `<span class="avatar empty"></span>`;
+
+          return `
+      <div class="card-content" role="img" aria-label="Slide ${idx + 1} of ${total} for carousel ${escapeAttr(carousel.title)}">
+        <div class="card-inner">${body}</div>
+        <div class="dots">${dotsHtml}</div>
+        ${swipe}
+        <div class="bottom">
+          <div class="handle">
+            ${avatarBlock}
+            <span>${escapeHtml(handleText)}</span>
+            <span class="verified">[v]</span>
+          </div>
+          <span></span>
+        </div>
+      </div>`;
+        }
+
+        /* ===== BUILD PREVIEW (.card-frame + scaled .card-scale) ===== */
+        function buildPreviewCard(carousel, slide, idx, total) {
+          const wrapId = `wrap-${carousel.id}-${idx}`;
+          const scaleId = `scale-${carousel.id}-${idx}`;
+          const slideKindLabel = (slide.kind || "slide").toUpperCase();
+          const previewLabel = `Carousel ${escapeAttr(carousel.title)} slide ${idx + 1} of ${total}`;
+
+          return `
+      <article class="card-wrap" data-cid="${escapeAttr(carousel.id)}" data-idx="${idx}">
+        <div class="card-frame" id="${wrapId}" role="img" aria-label="${previewLabel}">
+          <span class="num-badge">${idx + 1} / ${total}</span>
+          <span class="kind-badge">${escapeHtml(slideKindLabel)}</span>
+          <div class="card-scale" id="${scaleId}">
+            ${buildCardContent(carousel, slide, idx, total)}
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="label">${escapeHtml(carousel.id.toUpperCase())} . slide ${idx + 1}</span>
+          <button class="btn-dl" type="button" data-cid="${escapeAttr(carousel.id)}" data-idx="${idx}">Download PNG</button>
+        </div>
+      </article>`;
+        }
+
+        /* ===== BUILD GROUP ===== */
+        function buildCarouselGroup(c, isFirst) {
+          const slidesHtml = c.slides
+            .map((s, si) => buildPreviewCard(c, s, si, c.slides.length))
+            .join("");
+          return `
+      <section class="carousel ${isFirst ? "active" : ""}" id="carousel-${escapeAttr(c.id)}">
+        <div class="carousel-head">
+          <div>
+            <h2>${escapeHtml(c.title)}</h2>
+            <div class="meta">${escapeHtml(c.meta || "")}</div>
+          </div>
+          <button class="btn" type="button" data-all="${escapeAttr(c.id)}">Download all 6 (zip)</button>
+        </div>
+        <div class="cards">${slidesHtml}</div>
+      </section>`;
+        }
+
+        /* ===== RENDER ===== */
+        function render() {
+          if (!DATA || !DATA.carousels.length) {
+            root.innerHTML =
+              '<div class="empty">No carousels in data.json</div>';
+            return;
+          }
+          tabsEl.innerHTML = DATA.carousels
+            .map(
+              (c, i) =>
+                `<button class="tab" role="tab" aria-selected="${i === 0 ? "true" : "false"}" data-tab="${escapeAttr(c.id)}"><span class="num">0${i + 1}</span>${escapeHtml(c.tab || c.title)}</button>`,
+            )
+            .join("");
+          root.innerHTML = DATA.carousels
+            .map((c, i) => buildCarouselGroup(c, i === 0))
+            .join("");
+          const total = DATA.carousels.reduce(
+            (sum, c) => sum + (c.slides ? c.slides.length : 0),
+            0,
+          );
+          packCountEl.textContent = total;
+          bindTabs();
+          bindDownloadButtons();
+          rescaleAll();
+        }
+
+        /* ===== RESCALE PREVIEWS ===== */
+        function rescaleAll() {
+          document.querySelectorAll(".card-frame").forEach((frame) => {
+            const w = frame.clientWidth;
+            if (!w) return;
+            const scale = w / 1080;
+            const inner = frame.querySelector(".card-scale");
+            if (inner) inner.style.transform = `scale(${scale})`;
+          });
+        }
+
+        /* ===== TABS ===== */
+        function bindTabs() {
+          tabsEl.querySelectorAll(".tab").forEach((t) => {
+            t.addEventListener("click", () => {
+              tabsEl
+                .querySelectorAll(".tab")
+                .forEach((x) => x.setAttribute("aria-selected", "false"));
+              t.setAttribute("aria-selected", "true");
+              document
+                .querySelectorAll(".carousel")
+                .forEach((x) => x.classList.remove("active"));
+              const target = document.getElementById(
+                "carousel-" + t.dataset.tab,
+              );
+              if (target) target.classList.add("active");
+              // re-scale newly visible cards
+              requestAnimationFrame(rescaleAll);
+            });
+          });
+        }
+
+        /* ===== DOWNLOAD HANDLERS ===== */
+        function bindDownloadButtons() {
+          document.querySelectorAll(".btn-dl").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const cid = btn.dataset.cid;
+              const idx = parseInt(btn.dataset.idx, 10);
+              const carousel = DATA.carousels.find((c) => c.id === cid);
+              if (!carousel) return;
+              const slide = carousel.slides[idx];
+              const orig = btn.textContent;
+              btn.textContent = "Rendering...";
+              btn.disabled = true;
+              try {
+                const blob = await renderToBlob(
+                  carousel,
+                  slide,
+                  idx,
+                  carousel.slides.length,
+                );
+                if (!blob) throw new Error("blob failed");
+                downloadBlob(blob, fileNameFor(carousel, idx));
+                btn.textContent = "Done";
+              } catch (err) {
+                console.error(err);
+                btn.textContent = "Failed";
+              } finally {
+                setTimeout(() => {
+                  btn.textContent = orig;
+                  btn.disabled = false;
+                }, 1200);
+              }
+            });
+          });
+
+          document.querySelectorAll("[data-all]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const cid = btn.dataset.all;
+              const carousel = DATA.carousels.find((c) => c.id === cid);
+              if (!carousel) return;
+              const orig = btn.textContent;
+              btn.disabled = true;
+              try {
+                const zip = new JSZip();
+                for (let i = 0; i < carousel.slides.length; i++) {
+                  btn.textContent = `Rendering ${i + 1}/${carousel.slides.length}...`;
+                  const blob = await renderToBlob(
+                    carousel,
+                    carousel.slides[i],
+                    i,
+                    carousel.slides.length,
+                  );
+                  if (blob) zip.file(fileNameFor(carousel, i), blob);
+                }
+                btn.textContent = "Zipping...";
+                const out = await zip.generateAsync({ type: "blob" });
+                downloadBlob(
+                  out,
+                  `carousel-${carousel.id}-${new Date().toISOString().slice(0, 10)}.zip`,
+                );
+                btn.textContent = "Zip ready";
+              } catch (err) {
+                console.error(err);
+                btn.textContent = "Zip failed";
+              } finally {
+                setTimeout(() => {
+                  btn.textContent = orig;
+                  btn.disabled = false;
+                }, 1500);
+              }
+            });
+          });
+        }
+
+        /* ===== EXPORT NODE (offscreen, exact 1080x1350) ===== */
+        async function renderToBlob(carousel, slide, idx, total) {
+          // Build a fresh export node into the offscreen host
+          exportHost.innerHTML = "";
+          const exportNode = document.createElement("div");
+          exportNode.className = "card-export";
+          exportNode.innerHTML = buildCardContent(carousel, slide, idx, total);
+          exportHost.appendChild(exportNode);
+
+          // Wait for fonts
+          if (document.fonts && document.fonts.ready) {
+            try {
+              await document.fonts.ready;
+            } catch (e) {}
+          }
+          // Wait for any avatar image to load
+          const img = exportNode.querySelector("img.avatar");
+          if (img && !img.complete) {
+            await new Promise((resolve) => {
+              img.addEventListener("load", resolve, { once: true });
+              img.addEventListener("error", resolve, { once: true });
+              setTimeout(resolve, 2500);
+            });
+          }
+
+          const target = exportNode.querySelector(".card-content");
+          const canvas = await html2canvas(target, {
+            width: 1080,
+            height: 1350,
+            windowWidth: 1080,
+            windowHeight: 1350,
+            backgroundColor: "#F2EBE0",
+            scale: 1,
+            useCORS: true,
+            allowTaint: true,
+            logging: false,
+          });
+
+          return new Promise((resolve) =>
+            canvas.toBlob(resolve, "image/png", 1.0),
+          );
+        }
+
+        function fileNameFor(carousel, idx) {
+          return `carousel-${carousel.id}-${String(idx + 1).padStart(2, "0")}.png`;
+        }
+
+        function downloadBlob(blob, filename) {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+        }
+
+        /* ===== ZIP ALL 30 ===== */
+        zipAllBtn.addEventListener("click", async () => {
+          if (!DATA || !DATA.carousels.length) return;
+          zipAllBtn.disabled = true;
+          const orig = zipAllBtn.textContent;
+          try {
+            const zip = new JSZip();
+            let count = 0;
+            const total = DATA.carousels.reduce(
+              (s, c) => s + c.slides.length,
+              0,
+            );
+            for (const c of DATA.carousels) {
+              const folder = zip.folder(c.id);
+              for (let i = 0; i < c.slides.length; i++) {
+                count++;
+                zipAllBtn.textContent = `Rendering ${count}/${total}...`;
+                const blob = await renderToBlob(
+                  c,
+                  c.slides[i],
+                  i,
+                  c.slides.length,
+                );
+                if (blob) folder.file(fileNameFor(c, i), blob);
+              }
+            }
+            zipAllBtn.textContent = "Building zip...";
+            const out = await zip.generateAsync({ type: "blob" });
+            downloadBlob(
+              out,
+              `carousels-cream-rust-${new Date().toISOString().slice(0, 10)}.zip`,
+            );
+            zipAllBtn.textContent = "Zip downloaded";
+          } catch (err) {
+            console.error(err);
+            zipAllBtn.textContent = "Zip failed";
+          } finally {
+            setTimeout(() => {
+              zipAllBtn.textContent = orig;
+              zipAllBtn.disabled = false;
+            }, 2000);
+          }
+        });
+
+        reloadBtn.addEventListener("click", load);
+        window.addEventListener("resize", () =>
+          requestAnimationFrame(rescaleAll),
+        );
+
+        load();
+      })();
+    </script>
+  </body>
+</html>

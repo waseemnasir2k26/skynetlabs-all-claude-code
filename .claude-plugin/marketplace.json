@@ -1,0 +1,24 @@
+{
+  "name": "skynetlabs-skills",
+  "owner": {
+    "name": "SkynetLabs",
+    "url": "https://github.com/waseemnasir2k26"
+  },
+  "plugins": [
+    {
+      "name": "skynetlabs-all-claude-code",
+      "source": ".",
+      "description": "44 production Claude Code skills across content, reels, SEO/AEO, client delivery, code quality, planning, and token efficiency.",
+      "category": "productivity",
+      "version": "1.0.0",
+      "tags": [
+        "skills",
+        "content",
+        "seo",
+        "video",
+        "code-review",
+        "automation"
+      ]
+    }
+  ]
+}

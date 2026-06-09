@@ -1,0 +1,277 @@
+{
+  "batch": "claude-stack-2026-04",
+  "destination_base": "https://example.com",
+  "warning_date_shift_days": 14,
+  "pins": [
+    {
+      "id": 1,
+      "palette": "cream",
+      "title": "5 AI Tools That Replaced My $4K/mo SaaS Stack",
+      "body": "Stripped 11 subscriptions down to 5 essentials. Same output, 80 percent less spend, zero feature loss. Save the full breakdown.",
+      "cta": "Save for later",
+      "destination_path": "/guides/ai-stack-2026",
+      "photo": null
+    },
+    {
+      "id": 2,
+      "palette": "claret",
+      "title": "How to Run a 1-Person Agency With 6 AI Agents",
+      "body": "Sales, ops, content, QA, support, finance. Each one is its own sub-agent. Steal the full wiring map and prompt set.",
+      "cta": "Get the guide",
+      "destination_path": "/guides/one-person-agency",
+      "photo": null
+    },
+    {
+      "id": 3,
+      "palette": "dark",
+      "title": "Best n8n Workflows for Solo Founders in 2026",
+      "body": "Lead capture, content drip, invoice chase, churn signal, daily digest. 12 templates, all free, full JSON export ready.",
+      "cta": "Save for later",
+      "destination_path": "/guides/n8n-templates",
+      "photo": null
+    },
+    {
+      "id": 4,
+      "palette": "cream",
+      "title": "How I Hit $10K MRR With Zero Ad Spend",
+      "body": "GitHub OSS plus Fiverr plus Upwork plus LinkedIn. The 4-channel inbound loop that compounds month over month while you sleep.",
+      "cta": "Get the guide",
+      "destination_path": "/guides/zero-ad-mrr",
+      "photo": null
+    },
+    {
+      "id": 5,
+      "palette": "claret",
+      "title": "5 Claude Code Tricks That Saved Me 20 hrs/Week",
+      "body": "Sub-agents, skills, hooks, parallel runs, persistent memory. The five upgrades you wire on day one to ship 5x faster.",
+      "cta": "Save for later",
+      "destination_path": "/guides/claude-code-tricks",
+      "photo": null
+    },
+    {
+      "id": 6,
+      "palette": "dark",
+      "title": "How to Build an AEO Audit Tool in 3 Days",
+      "body": "Anthropic plus Perplexity plus Gemini plus OpenAI. One brand query across four LLMs, one citation score, full audit report.",
+      "cta": "Get the guide",
+      "destination_path": "/guides/aeo-audit-mvp",
+      "photo": null
+    },
+    {
+      "id": 7,
+      "palette": "cream",
+      "title": "Best Vercel + GitHub Deploy Stack for 2026",
+      "body": "Push to main, live in 90 seconds. Plus Plausible analytics, og:image automation, Beehiiv signup form baked in from day one.",
+      "cta": "Save for later",
+      "destination_path": "/guides/vercel-stack",
+      "photo": null
+    },
+    {
+      "id": 8,
+      "palette": "claret",
+      "title": "How to Get Pinned on Pinterest in 30 Days",
+      "body": "Title keyword first. 1000x1500. Save bait CTA. Daily pin cadence. UTM tagging. The exact formula that compounds saves into clicks.",
+      "cta": "Save for later",
+      "destination_path": "/guides/pinterest-30d",
+      "photo": null
+    },
+    {
+      "id": 9,
+      "palette": "dark",
+      "title": "5 ManyChat Keyword Funnels That Print Leads",
+      "body": "GITHUB, CITELIFT, N8N, GUIDE, AUDIT. Five DM triggers, five WhatsApp templates, one inbox. The full template pack and routing logic.",
+      "cta": "Get the guide",
+      "destination_path": "/guides/manychat-funnels",
+      "photo": null
+    },
+    {
+      "id": 10,
+      "palette": "cream",
+      "title": "How I Run 30 Pinterest Pins From One JSON",
+      "body": "Single file plus html2canvas export plus GHL CSV in 60 seconds. Steal the open-source template and ship a full batch tonight.",
+      "cta": "Save for later",
+      "destination_path": "/guides/pinterest-pipeline",
+      "photo": null
+    },
+    {
+      "id": 11,
+      "palette": "claret",
+      "title": "Best Solo Founder Stack: 11 Tools, $147/mo",
+      "body": "Claude, Cursor, n8n, Vercel, Plausible, GHL, ManyChat, Beehiiv, Fiverr, Upwork, GitHub. Full price breakdown plus why each one earns a slot.",
+      "cta": "Get the guide",
+      "destination_path": "/guides/solo-stack-147",
+      "photo": null
+    },
+    {
+      "id": 12,
+      "palette": "dark",
+      "title": "How to Pitch a Speculative Build (And Win)",
+      "body": "Build first, pitch second. Open with proof, close with 5 to 8 scope questions. Anchor price last. The full framework with copy templates.",
+      "cta": "Save for later",
+      "destination_path": "/guides/spec-build-pitch",
+      "photo": null
+    },
+    {
+      "id": 13,
+      "palette": "cream",
+      "title": "5 GHL CSV Tricks for 30-Day Drips",
+      "body": "Date shift plus 14, weekday cadence, 6-col canonical headers, UTM injection, image hosting. Never miss a slot or get suppressed again.",
+      "cta": "Save for later",
+      "destination_path": "/guides/ghl-csv",
+      "photo": null
+    },
+    {
+      "id": 14,
+      "palette": "claret",
+      "title": "How to Write LinkedIn Hooks That Stop the Scroll",
+      "body": "Number plus benefit plus contrarian angle. 9 of 10 viral posts use this exact pattern. 50 swipe hooks plus the underlying psychology.",
+      "cta": "Get the guide",
+      "destination_path": "/guides/li-hooks",
+      "photo": null
+    },
+    {
+      "id": 15,
+      "palette": "dark",
+      "title": "Best Fiverr Gigs for AI Agency Owners 2026",
+      "body": "AEO audit, n8n setup, Claude integration, AI receptionist, WP REST API. Five winning gig templates plus the price ladder behind each.",
+      "cta": "Save for later",
+      "destination_path": "/guides/fiverr-gigs-2026",
+      "photo": null
+    },
+    {
+      "id": 16,
+      "palette": "cream",
+      "title": "How I Built 140 SEO Pages in One Weekend",
+      "body": "Yoast meta, JSON-LD, FAQ schema baked. 40 services x 100 cities. WXR import ready. Full prompt chain plus the WordPress import workflow.",
+      "cta": "Get the guide",
+      "destination_path": "/guides/140-pages",
+      "photo": null
+    },
+    {
+      "id": 17,
+      "palette": "claret",
+      "title": "5 Upwork Proposal Templates That Land 30% Reply",
+      "body": "Mirror the JD, anchor price, 2-3 sharp questions, presumptive CTA. Steal all five plus the connect-spend rules behind a winning bid.",
+      "cta": "Save for later",
+      "destination_path": "/guides/upwork-templates",
+      "photo": null
+    },
+    {
+      "id": 18,
+      "palette": "dark",
+      "title": "How to Set Up Plausible in 5 Minutes",
+      "body": "Sign up, paste script, verify domain. Cookie-free, GDPR-clean, real-time dashboards plus UTM campaign breakdown out of the box.",
+      "cta": "Save for later",
+      "destination_path": "/guides/plausible-5min",
+      "photo": null
+    },
+    {
+      "id": 19,
+      "palette": "cream",
+      "title": "Best Beehiiv Setup for Solo Newsletters",
+      "body": "Free tier, custom domain, embed form, monetize after 1K subs. The full 30-minute setup plus the landing page template that converts.",
+      "cta": "Get the guide",
+      "destination_path": "/guides/beehiiv-solo",
+      "photo": null
+    },
+    {
+      "id": 20,
+      "palette": "claret",
+      "title": "How I Use Claude Code Skills to Ship Daily",
+      "body": "Skill folder plus SKILL.md plus templates. Trigger words call your stack like Jarvis. The full architecture plus 5 skills you can fork today.",
+      "cta": "Save for later",
+      "destination_path": "/guides/claude-skills",
+      "photo": null
+    },
+    {
+      "id": 21,
+      "palette": "dark",
+      "title": "5 Things Every Founder Site Needs in 2026",
+      "body": "Hero, social proof, demo, FAQ, schema, og:image, Plausible, lead magnet, Beehiiv form. The full pre-launch checklist plus copy patterns.",
+      "cta": "Get the guide",
+      "destination_path": "/guides/founder-site-2026",
+      "photo": null
+    },
+    {
+      "id": 22,
+      "palette": "cream",
+      "title": "How to Render html2canvas at Exact 1080x1350",
+      "body": "Hidden export node, fixed pixel size, fonts loaded ahead, html2canvas options tuned. The clean recipe plus a working CodePen demo.",
+      "cta": "Save for later",
+      "destination_path": "/guides/html2canvas",
+      "photo": null
+    },
+    {
+      "id": 23,
+      "palette": "claret",
+      "title": "Best WhatsApp Bot Stack for Real Estate",
+      "body": "Apify plus n8n plus Claude plus Meta Graph API. Lead in, qualified out, 24/7 follow-up. Full architecture plus a 5-day MVP build plan.",
+      "cta": "Save for later",
+      "destination_path": "/guides/wa-realestate",
+      "photo": null
+    },
+    {
+      "id": 24,
+      "palette": "dark",
+      "title": "How I Cut My Cloud Bill 60% With Hostinger KVM",
+      "body": "Same uptime, same n8n, same Postgres, same Docker. Less than a third of the price. The full migration playbook plus DNS cutover steps.",
+      "cta": "Get the guide",
+      "destination_path": "/guides/hostinger-kvm",
+      "photo": null
+    },
+    {
+      "id": 25,
+      "palette": "cream",
+      "title": "5 Schema Markups That Boost AEO Citations",
+      "body": "Organization, Person, FAQPage, HowTo, Article. Five JSON-LD blocks. Easy install plus the validator workflow that catches every error.",
+      "cta": "Save for later",
+      "destination_path": "/guides/aeo-schema",
+      "photo": null
+    },
+    {
+      "id": 26,
+      "palette": "claret",
+      "title": "How to Build an AI Receptionist on a Pi",
+      "body": "Whisper plus Claude plus Twilio plus Pi 4. 24/7 phone agent for under $80 in hardware. The full BOM plus the call-handling prompt set.",
+      "cta": "Get the guide",
+      "destination_path": "/guides/ai-receptionist-pi",
+      "photo": null
+    },
+    {
+      "id": 27,
+      "palette": "dark",
+      "title": "Best Way to Track GitHub Traffic in 2026",
+      "body": "GH Traffic API plus Python cron plus Plausible. Weekly CSV, top sources, top repos, all stitched into one dashboard. The full pipeline.",
+      "cta": "Save for later",
+      "destination_path": "/guides/gh-traffic",
+      "photo": null
+    },
+    {
+      "id": 28,
+      "palette": "cream",
+      "title": "5 Yoast Meta Mistakes Killing Your CTR",
+      "body": "No emoji, no all caps, 50-60 char title, 150-160 char desc, keyword in first 60 chars. The five fixes that lifted my CTR by double digits.",
+      "cta": "Save for later",
+      "destination_path": "/guides/yoast-meta",
+      "photo": null
+    },
+    {
+      "id": 29,
+      "palette": "claret",
+      "title": "How I Use Apify for Competitor Scraping",
+      "body": "FB Page scraper, IG profile scraper, GBP scraper. JSON to n8n to Google Sheets. The full actor list plus the cleaning prompts behind it.",
+      "cta": "Get the guide",
+      "destination_path": "/guides/apify-comp",
+      "photo": null
+    },
+    {
+      "id": 30,
+      "palette": "dark",
+      "title": "Best 30-Day Pinterest Drip Schedule",
+      "body": "1 pin per day, mixed palettes, save bait CTAs, UTM tagged, GHL automated. The CSV plus the date-shift trick that keeps reposts alive.",
+      "cta": "Save for later",
+      "destination_path": "/guides/pin-30d-drip",
+      "photo": null
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Drop your photos here for pins that need a face.
+# Use python _pick-next.py from <your-images>.
+# Reference photos in data.json as: "photo": "_avatars/IMG_2742.jpg"
+# Mark used in rotation log AFTER bulk export.

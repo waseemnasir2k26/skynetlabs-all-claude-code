@@ -1,0 +1,19 @@
+{
+  "start_date": "2026-06-01",
+  "time": "19:00:00",
+  "videos": [
+    {
+      "video_url": "https://assets.cdn.filesafe.space/<GHL_LOCATION_ID>/media/EXAMPLE1.mp4",
+      "content": "Hook line goes here.\n\nBody line.\n\nFree toolkit linked in the first comment ↓\n#vibecoding #claudecode #skynetlabs",
+      "yt_title": "Example Short Title One",
+      "tags": "vibecoding,claudecode",
+      "category": "Content",
+      "follow_up": "Free Starter Kit (no signup): https://example.com/kit.pdf"
+    },
+    {
+      "video_url": "https://assets.cdn.filesafe.space/<GHL_LOCATION_ID>/media/EXAMPLE2.mp4",
+      "content": "Second video hook.\n\n#techstack #skynetlabs",
+      "yt_title": "Example Short Title Two"
+    }
+  ]
+}
