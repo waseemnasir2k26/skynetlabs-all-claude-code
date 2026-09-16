@@ -15,6 +15,10 @@
 
 ---
 
+## Status
+
+Last reviewed: September 2026 · release v2026.09
+
 ## ✨ What is this?
 
 A curated, ready-to-install library of [**Agent Skills**](https://code.claude.com/docs/en/skills) for Claude Code. Each skill is a folder with a `SKILL.md` that Claude auto-loads when your request matches it — turning Claude Code into a specialist for whatever you're doing: cutting a vertical reel, writing an Upwork proposal, auditing a diff five ways, onboarding a client repo, or just talking in 75%-fewer tokens.
