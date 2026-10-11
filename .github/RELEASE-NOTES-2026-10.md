@@ -1,0 +1,4 @@
+- skynetlabs-all-claude-code is a public MIT-licensed library of 44 SkynetLabs Claude Code skills across 7 categories, installable as a plugin marketplace or via install scripts.
+- Current state: last content commit was the public release on 2026-06-09; nothing functional has changed since.
+- Reviewed October 2026: README links to claude.com/claude-code and code.claude.com plugin/skills docs returned HTTP 200; docs refreshed. No skill content or manifest changes (plugin.json stays at 1.0.0).
+- Known gaps: the skill set was not re-synced with local skill changes in this pass, so listed skills may lag the private working copies.
