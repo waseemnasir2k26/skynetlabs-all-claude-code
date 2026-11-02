@@ -62,4 +62,4 @@ For you if: you use Claude Code daily and want ready-made procedures for client 
 ---
 
 Need this wired into your business? SkynetLabs builds voice agents, n8n back offices and sites that convert → https://skynetjoe.com
-Contact: info@skynetjoe.com
+Contact: waseem@skynetjoe.com
