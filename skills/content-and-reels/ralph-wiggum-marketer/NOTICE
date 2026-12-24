@@ -1,0 +1,10 @@
+ralph-wiggum-marketer is third-party work.
+
+Upstream:  https://github.com/muratcankoylan/ralph-wiggum-marketer
+Author:    Muratcan Koylan
+Licence:   MIT, as declared in the upstream .claude-plugin/plugin.json and
+           .claude-plugin/marketplace.json (both included in this folder).
+
+The upstream repository does not ship a LICENSE file, so no licence text is
+reproduced here. This folder is not covered by the MIT licence at the root of
+this repository.
