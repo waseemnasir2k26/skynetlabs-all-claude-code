@@ -69,7 +69,7 @@ curiosity gap · YouTube = curiosity + completion · LinkedIn = reflection + uni
 - `scripts/make_schedule_plan.py` — offline builder for the staggered GHL create-post payloads.
 - `references/pipeline-notes.md` — the gotchas (read before debugging).
 - `references/ghl-accounts.md` — your account ID map + per-platform create-post rules.
-- `assets/fonts/` — impact.ttf, arialbd.ttf.
+- `assets/fonts/` — empty on purpose. Font files are not shipped; `build_cut.py` copies the font an overlay names (default `impact.ttf`) from your system font folder into the project's fonts dir on first use.
 
 ## Reference build
 

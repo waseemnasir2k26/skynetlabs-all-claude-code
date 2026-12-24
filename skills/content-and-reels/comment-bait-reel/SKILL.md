@@ -88,7 +88,8 @@ reach + you avoid shipping unlicensed music).
 - **Font path colon breaks the filtergraph.** `C\:/Windows/Fonts/...` does NOT
   escape on this build, and fontconfig has no default config. FIX: copy the TTFs
   to a **relative, colon-free** dir (`fonts/arialbd.ttf`) and reference that.
-  `assets/fonts/` ships arial / arialbd / ariblk.
+  Font files are not shipped: `build.template.sh` copies arial / arialbd / ariblk
+  from `C:\Windows\Fonts` into `fonts/` on first run.
 - **Colons inside `text=` break parsing even when single-quoted.** "POV:" / clock
   values die. FIX: escape the colon as `\:` inside the text value.
 - **`zoompan` `d` is frames-PER-input-frame.** Feeding a looped image with `-t 2`

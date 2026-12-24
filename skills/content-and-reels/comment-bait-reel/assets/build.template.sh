@@ -11,6 +11,15 @@ MUSIC="music.m4a"                  # extracted from the reference reel
 CHROME="/c/Program Files/Google/Chrome/Application/chrome.exe"
 W=720; H=1280; FPS=30
 FBLK="fonts/ariblk.ttf"; FBLD="fonts/arialbd.ttf"; FREG="fonts/arial.ttf"
+# Font files are not shipped. Copy them once from the system font folder into the
+# relative, colon-free fonts/ dir that ffmpeg needs (see SKILL.md, ffmpeg gotchas).
+mkdir -p fonts
+SYSFONTS="$(cygpath -u "${WINDIR:-C:\\Windows}" 2>/dev/null || echo /c/Windows)/Fonts"
+for f in ariblk.ttf arialbd.ttf arial.ttf; do
+  [ -f "fonts/$f" ] && continue
+  if [ -f "$SYSFONTS/$f" ]; then cp "$SYSFONTS/$f" "fonts/$f"
+  else echo "[x] fonts/$f missing and not in $SYSFONTS - put any .ttf at fonts/$f" >&2; exit 1; fi
+done
 mkdir -p segments thumbs
 rm -f segments/*.mp4 segments/list.txt thumbs/card*.png thumbs/card*.html "$OUT" "$SILENT"
 ENC="-y -c:v libx264 -pix_fmt yuv420p -r $FPS -g 60 -profile:v high -preset medium -crf 18 -an"

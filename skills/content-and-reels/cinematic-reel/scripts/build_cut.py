@@ -32,6 +32,8 @@ CONFIG (JSON) -- only "source" + "overlays" are required, everything else has de
 }
 """
 import json
+import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -57,6 +59,36 @@ def nvenc_ok():
         capture_output=True, text=True,
     )
     return test.returncode == 0
+
+
+def system_font_dirs():
+    if sys.platform.startswith("win"):
+        root = os.environ.get("WINDIR") or os.environ.get("SystemRoot") or r"C:\Windows"
+        return [Path(root) / "Fonts"]
+    if sys.platform == "darwin":
+        return [Path("/System/Library/Fonts/Supplemental"), Path("/Library/Fonts"),
+                Path.home() / "Library/Fonts"]
+    return [Path("/usr/share/fonts"), Path("/usr/local/share/fonts"), Path.home() / ".fonts"]
+
+
+def ensure_font(fonts_path, name):
+    """Font files are not shipped with this skill. Copy the named font from the
+    system font folder into the project-local fonts dir (relative, colon-free
+    path for ffmpeg) the first time it is needed."""
+    target = fonts_path / name
+    if target.is_file():
+        return
+    for d in system_font_dirs():
+        if not d.is_dir():
+            continue
+        hits = [p for p in d.rglob("*") if p.is_file() and p.name.lower() == name.lower()]
+        if hits:
+            fonts_path.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(hits[0], target)
+            print(f"[font] copied {hits[0]} -> {target}")
+            return
+    sys.exit(f"[x] font '{name}' not found in {fonts_path} or the system font folders. "
+             f"Put any .ttf there and name it in the overlay's \"font\" field.")
 
 
 def drawtext(ov, font_path):
@@ -99,7 +131,9 @@ def main():
     # --- video chain ---
     vf = f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},{grade}"
     for ov in cfg.get("overlays", []):
-        font_path = f"{fonts_dir}/{ov.get('font','impact.ttf')}"
+        font_name = ov.get('font', 'impact.ttf')
+        ensure_font(root / fonts_dir, font_name)
+        font_path = f"{fonts_dir}/{font_name}"
         vf += "," + drawtext(ov, font_path)
     vf += "[v]"
 
