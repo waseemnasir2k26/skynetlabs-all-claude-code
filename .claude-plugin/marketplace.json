@@ -8,7 +8,7 @@
     {
       "name": "skynetlabs-all-claude-code",
       "source": ".",
-      "description": "44 production Claude Code skills across content, reels, SEO/AEO, client delivery, code quality, planning, and token efficiency.",
+      "description": "44 Claude Code skills for content, reels, SEO/AEO, client delivery, code review, planning and token efficiency: 20 by SkynetLabs (MIT) and 24 third-party skills under their own licences (see CREDITS.md).",
       "category": "productivity",
       "version": "1.0.0",
       "tags": [

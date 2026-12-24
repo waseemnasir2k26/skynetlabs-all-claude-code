@@ -4,82 +4,84 @@
 
 **44 skills across 7 categories.**
 
+20 were written by SkynetLabs (MIT). 24 are third-party and keep their own licences; they are marked "third-party" below and credited in [CREDITS.md](CREDITS.md).
+
 
 ### 🎬 Content & Reels
 
-| Skill | What it does |
-|-------|--------------|
-| [`aeo-daily`](skills/content-and-reels/aeo-daily/) | Local AEO daily content engine — FORKED VOICE + voice filter (v0.4.2). |
-| [`cinematic-reel`](skills/content-and-reels/cinematic-reel/) | Turn one raw landscape/cinematic clip (DJI Osmo Pocket, drone, phone) into a polished vertical 9:16 cinematic reel — scale/crop, color grade, beat-snapped… |
-| [`comment-bait-reel`](skills/content-and-reels/comment-bait-reel/) | Build a "Comment X for the links" lead-magnet reel (9:16, ~14s) from the creator's OWN clips + REAL YouTube tutorial thumbnails. |
-| [`demo-promo`](skills/content-and-reels/demo-promo/) | Turn a raw screen-recording / product demo into a polished, branded LANDSCAPE promo video that drives engagement. |
-| [`easton-reel`](skills/content-and-reels/easton-reel/) | Turn a raw vertical talking-head clip into an "Easton" finance-bro / hustle style reel — kinetic ONE-WORD red-serif punch captions snapped to speech (big… |
-| [`ghl-video-drip`](skills/content-and-reels/ghl-video-drip/) | Schedule N already-uploaded GHL videos as a one-per-day, multi-platform drip via a GoHighLevel Social Planner CSV. |
-| [`ralph-wiggum-marketer`](skills/content-and-reels/ralph-wiggum-marketer/) | Use this skill when the user asks to "analyze my content", "learn my writing style", "research competitors", "find content angles", "improve my blog", "write… |
-| [`reel-studio`](skills/content-and-reels/reel-studio/) | ONE skill for ALL SkynetLabs professional short-form reels. |
-| [`social-stack`](skills/content-and-reels/social-stack/) | Build, render, and schedule social-media post packs end-to-end across LinkedIn, Instagram, Facebook, X/Twitter, Pinterest, YouTube. |
+| Skill | Origin | What it does |
+|-------|--------|--------------|
+| [`aeo-daily`](skills/content-and-reels/aeo-daily/) | SkynetLabs | Local AEO daily content engine — FORKED VOICE + voice filter (v0.4.2). |
+| [`cinematic-reel`](skills/content-and-reels/cinematic-reel/) | SkynetLabs | Turn one raw landscape/cinematic clip (DJI Osmo Pocket, drone, phone) into a polished vertical 9:16 cinematic reel — scale/crop, color grade, beat-snapped… |
+| [`comment-bait-reel`](skills/content-and-reels/comment-bait-reel/) | SkynetLabs | Build a "Comment X for the links" lead-magnet reel (9:16, ~14s) from the creator's OWN clips + REAL YouTube tutorial thumbnails. |
+| [`demo-promo`](skills/content-and-reels/demo-promo/) | SkynetLabs | Turn a raw screen-recording / product demo into a polished, branded LANDSCAPE promo video that drives engagement. |
+| [`easton-reel`](skills/content-and-reels/easton-reel/) | SkynetLabs | Turn a raw vertical talking-head clip into an "Easton" finance-bro / hustle style reel — kinetic ONE-WORD red-serif punch captions snapped to speech (big… |
+| [`ghl-video-drip`](skills/content-and-reels/ghl-video-drip/) | SkynetLabs | Schedule N already-uploaded GHL videos as a one-per-day, multi-platform drip via a GoHighLevel Social Planner CSV. |
+| [`ralph-wiggum-marketer`](skills/content-and-reels/ralph-wiggum-marketer/) | third-party | Use this skill when the user asks to "analyze my content", "learn my writing style", "research competitors", "find content angles", "improve my blog", "write… |
+| [`reel-studio`](skills/content-and-reels/reel-studio/) | SkynetLabs | ONE skill for ALL SkynetLabs professional short-form reels. |
+| [`social-stack`](skills/content-and-reels/social-stack/) | SkynetLabs | Build, render, and schedule social-media post packs end-to-end across LinkedIn, Instagram, Facebook, X/Twitter, Pinterest, YouTube. |
 
 ### ✍️ SEO, Content & Copy
 
-| Skill | What it does |
-|-------|--------------|
-| [`citation-monitor`](skills/seo-content-copy/citation-monitor/) | Track brand mention citations across 4 LLMs (Claude, ChatGPT, Perplexity, Gemini) for a configurable list of brand keywords. |
-| [`humanizer`](skills/seo-content-copy/humanizer/) | Remove signs of AI-generated writing from text. |
-| [`seo-geo`](skills/seo-content-copy/seo-geo/) | SEO/AEO/GEO optimization skill suite. |
-| [`upwork-proposal`](skills/seo-content-copy/upwork-proposal/) | Win Upwork proposals. |
+| Skill | Origin | What it does |
+|-------|--------|--------------|
+| [`citation-monitor`](skills/seo-content-copy/citation-monitor/) | SkynetLabs | Track brand mention citations across 4 LLMs (Claude, ChatGPT, Perplexity, Gemini) for a configurable list of brand keywords. |
+| [`humanizer`](skills/seo-content-copy/humanizer/) | third-party | Remove signs of AI-generated writing from text. |
+| [`seo-geo`](skills/seo-content-copy/seo-geo/) | third-party | SEO/AEO/GEO optimization skill suite. |
+| [`upwork-proposal`](skills/seo-content-copy/upwork-proposal/) | SkynetLabs | Win Upwork proposals. |
 
 ### 🚀 Client Delivery & Planning
 
-| Skill | What it does |
-|-------|--------------|
-| [`client-onboard`](skills/client-delivery-and-planning/client-onboard/) | One command bootstraps a per-client repo so Claude Code starts pre-loaded. |
-| [`critic-loop`](skills/client-delivery-and-planning/critic-loop/) | LLM-as-judge quality gate. |
-| [`deploy`](skills/client-delivery-and-planning/deploy/) | Multi-target deploy router for SkynetLabs with deploy gotchas baked in as hard rules. |
-| [`flagship-build`](skills/client-delivery-and-planning/flagship-build/) | Build a 1-of-1 bespoke flagship demo site (NOT a template variant). |
-| [`plan-ceo-review`](skills/client-delivery-and-planning/plan-ceo-review/) | CEO/founder-mode plan review. |
-| [`plan-eng-review`](skills/client-delivery-and-planning/plan-eng-review/) | Eng manager-mode plan review. |
-| [`review`](skills/client-delivery-and-planning/review/) | Pre-landing PR review. |
-| [`ship`](skills/client-delivery-and-planning/ship/) | Ship workflow: merge main, run tests, review diff, bump VERSION, update CHANGELOG, commit, push, create PR. |
-| [`skynet-site`](skills/client-delivery-and-planning/skynet-site/) | Build a premium client website end-to-end — competitor research, niche-tuned design system, conversion funnel, SEO/AEO base, Vercel deploy, GitHub repo,… |
+| Skill | Origin | What it does |
+|-------|--------|--------------|
+| [`client-onboard`](skills/client-delivery-and-planning/client-onboard/) | SkynetLabs | One command bootstraps a per-client repo so Claude Code starts pre-loaded. |
+| [`critic-loop`](skills/client-delivery-and-planning/critic-loop/) | SkynetLabs | LLM-as-judge quality gate. |
+| [`deploy`](skills/client-delivery-and-planning/deploy/) | SkynetLabs | Multi-target deploy router for SkynetLabs with deploy gotchas baked in as hard rules. |
+| [`flagship-build`](skills/client-delivery-and-planning/flagship-build/) | SkynetLabs | Build a 1-of-1 bespoke flagship demo site (NOT a template variant). |
+| [`plan-ceo-review`](skills/client-delivery-and-planning/plan-ceo-review/) | third-party | CEO/founder-mode plan review. |
+| [`plan-eng-review`](skills/client-delivery-and-planning/plan-eng-review/) | third-party | Eng manager-mode plan review. |
+| [`review`](skills/client-delivery-and-planning/review/) | third-party | Pre-landing PR review. |
+| [`ship`](skills/client-delivery-and-planning/ship/) | third-party | Ship workflow: merge main, run tests, review diff, bump VERSION, update CHANGELOG, commit, push, create PR. |
+| [`skynet-site`](skills/client-delivery-and-planning/skynet-site/) | SkynetLabs | Build a premium client website end-to-end — competitor research, niche-tuned design system, conversion funnel, SEO/AEO base, Vercel deploy, GitHub repo,… |
 
 ### 🔍 Code Quality & Review
 
-| Skill | What it does |
-|-------|--------------|
-| [`caveman-review`](skills/code-quality-and-review/caveman-review/) | Ultra-compressed code review comments. |
-| [`code-audit-fanout`](skills/code-quality-and-review/code-audit-fanout/) | Five-way parallel code audit. |
-| [`fanout-ship`](skills/code-quality-and-review/fanout-ship/) | Parallel multi-agent ship pattern. |
-| [`qa`](skills/code-quality-and-review/qa/) | Systematically QA test a web application. |
-| [`retro`](skills/code-quality-and-review/retro/) | Weekly engineering retrospective. |
+| Skill | Origin | What it does |
+|-------|--------|--------------|
+| [`caveman-review`](skills/code-quality-and-review/caveman-review/) | third-party | Ultra-compressed code review comments. |
+| [`code-audit-fanout`](skills/code-quality-and-review/code-audit-fanout/) | SkynetLabs | Five-way parallel code audit. |
+| [`fanout-ship`](skills/code-quality-and-review/fanout-ship/) | SkynetLabs | Parallel multi-agent ship pattern. |
+| [`qa`](skills/code-quality-and-review/qa/) | third-party | Systematically QA test a web application. |
+| [`retro`](skills/code-quality-and-review/retro/) | third-party | Weekly engineering retrospective. |
 
 ### 🗜️ Token & Communication
 
-| Skill | What it does |
-|-------|--------------|
-| [`caveman`](skills/token-and-comms/caveman/) | Ultra-compressed communication mode. |
-| [`caveman-commit`](skills/token-and-comms/caveman-commit/) | Ultra-compressed commit message generator. |
-| [`caveman-help`](skills/token-and-comms/caveman-help/) | Quick-reference card for all caveman modes, skills, and commands. |
-| [`compress`](skills/token-and-comms/compress/) | Compress natural language memory files (CLAUDE.md, todos, preferences) into caveman format to save input tokens. |
+| Skill | Origin | What it does |
+|-------|--------|--------------|
+| [`caveman`](skills/token-and-comms/caveman/) | third-party | Ultra-compressed communication mode. |
+| [`caveman-commit`](skills/token-and-comms/caveman-commit/) | third-party | Ultra-compressed commit message generator. |
+| [`caveman-help`](skills/token-and-comms/caveman-help/) | third-party | Quick-reference card for all caveman modes, skills, and commands. |
+| [`compress`](skills/token-and-comms/compress/) | third-party | Compress natural language memory files (CLAUDE.md, todos, preferences) into caveman format to save input tokens. |
 
 ### 🧰 Meta, Browser & Tools
 
-| Skill | What it does |
-|-------|--------------|
-| [`browse`](skills/meta-and-tools/browse/) | Fast headless browser for QA testing and site dogfooding. |
-| [`gstack`](skills/meta-and-tools/gstack/) | Fast headless browser for QA testing and site dogfooding. |
-| [`jarvis-secure`](skills/meta-and-tools/jarvis-secure/) | One-command laptop security sweep + speed/hardening pass for Windows (Jarvis core). |
-| [`n8n-skills`](skills/meta-and-tools/n8n-skills/) | Bundle of 7 sub-skills — see folder. |
-| [`setup-browser-cookies`](skills/meta-and-tools/setup-browser-cookies/) | Import cookies from your real browser (Comet, Chrome, Arc, Brave, Edge) into the headless browse session. |
-| [`simmer`](skills/meta-and-tools/simmer/) | Use when user says "simmer this", "refine this", "hone this", "iterate on this", or asks to improve a specific artifact over multiple rounds. |
-| [`simmer-generator`](skills/meta-and-tools/simmer-generator/) | Generator subskill for simmer. |
-| [`simmer-judge`](skills/meta-and-tools/simmer-judge/) | Judge subskill for simmer. |
-| [`simmer-judge-board`](skills/meta-and-tools/simmer-judge-board/) | Judge board subskill for simmer. |
-| [`simmer-reflect`](skills/meta-and-tools/simmer-reflect/) | Reflect subskill for simmer. |
-| [`simmer-setup`](skills/meta-and-tools/simmer-setup/) | Setup subskill for simmer. |
-| [`skill-builder`](skills/meta-and-tools/skill-builder/) | Meta-skill. |
+| Skill | Origin | What it does |
+|-------|--------|--------------|
+| [`browse`](skills/meta-and-tools/browse/) | third-party | Fast headless browser for QA testing and site dogfooding. |
+| [`gstack`](skills/meta-and-tools/gstack/) | third-party | Fast headless browser for QA testing and site dogfooding. |
+| [`jarvis-secure`](skills/meta-and-tools/jarvis-secure/) | SkynetLabs | One-command laptop security sweep + speed/hardening pass for Windows (Jarvis core). |
+| [`n8n-skills`](skills/meta-and-tools/n8n-skills/) | third-party | Bundle of 7 sub-skills — see folder. |
+| [`setup-browser-cookies`](skills/meta-and-tools/setup-browser-cookies/) | third-party | Import cookies from your real browser (Comet, Chrome, Arc, Brave, Edge) into the headless browse session. |
+| [`simmer`](skills/meta-and-tools/simmer/) | third-party | Use when user says "simmer this", "refine this", "hone this", "iterate on this", or asks to improve a specific artifact over multiple rounds. |
+| [`simmer-generator`](skills/meta-and-tools/simmer-generator/) | third-party | Generator subskill for simmer. |
+| [`simmer-judge`](skills/meta-and-tools/simmer-judge/) | third-party | Judge subskill for simmer. |
+| [`simmer-judge-board`](skills/meta-and-tools/simmer-judge-board/) | third-party | Judge board subskill for simmer. |
+| [`simmer-reflect`](skills/meta-and-tools/simmer-reflect/) | third-party | Reflect subskill for simmer. |
+| [`simmer-setup`](skills/meta-and-tools/simmer-setup/) | third-party | Setup subskill for simmer. |
+| [`skill-builder`](skills/meta-and-tools/skill-builder/) | SkynetLabs | Meta-skill. |
 
 ### 🛒 E-commerce
 
-| Skill | What it does |
-|-------|--------------|
-| [`etsy-empire`](skills/ecommerce/etsy-empire/) | SkynetLabs Etsy Digital Empire Operating System — 6-niche launch strategy, 50→500 catalog scaling, year 1-3 vision, compliance guardrails, AI-leverage… |
+| Skill | Origin | What it does |
+|-------|--------|--------------|
+| [`etsy-empire`](skills/ecommerce/etsy-empire/) | SkynetLabs | SkynetLabs Etsy Digital Empire Operating System — 6-niche launch strategy, 50→500 catalog scaling, year 1-3 vision, compliance guardrails, AI-leverage… |

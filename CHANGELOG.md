@@ -3,6 +3,18 @@
 All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- Attribution. 24 of the 44 skills are third-party work, not 11 as the README said. Earlier entries below and the 2026.09 and 2026.10 release notes describe the repo as "44 SkynetLabs Claude Code skills"; the correct split is 20 SkynetLabs skills and 24 third-party skills.
+- Added the upstream MIT licence file to 20 skill folders that had none: `review`, `ship`, `plan-ceo-review`, `plan-eng-review`, `qa`, `retro`, `setup-browser-cookies`, `browse` (garrytan/gstack); `caveman`, `caveman-commit`, `caveman-help`, `caveman-review`, `compress` (JuliusBrussee/caveman, MIT text from the copied version); `humanizer` (blader/humanizer); the six `simmer` skills (2389-research/simmer).
+- The six `simmer` skills were credited to the gstack project. They come from 2389-research/simmer. CREDITS.md now says so.
+- Added a `NOTICE` to `ralph-wiggum-marketer`, whose upstream ships no licence file.
+- CREDITS.md rewritten with one row per third-party skill (upstream, licence, copyright holder, modified or not) and a note on how the 20 SkynetLabs skills were checked.
+- README, root LICENSE note, CATALOG.md and both plugin manifests now state the 20 / 24 split. `scripts/gen_catalog.py` adds an Origin column, taken from the presence of a licence or NOTICE file in the skill folder.
+- `scripts/install.sh` no longer uses `mapfile`, which does not exist in the bash 3.2 that ships with macOS.
+
 ## [2026.10] - 2026-10-12
 
 - skynetlabs-all-claude-code is a public MIT-licensed library of 44 SkynetLabs Claude Code skills across 7 categories, installable as a plugin marketplace or via install scripts.

@@ -22,7 +22,28 @@ SOFTWARE.
 
 ---
 
-NOTE: Several skill packs in this repository were authored by third parties and
-are included under their own licenses, which take precedence for those folders.
-See CREDITS.md for full attribution. Affected skills include: gstack, browse,
-simmer (and its sub-skills), n8n-skills, seo-geo, and ralph-wiggum-marketer.
+NOTE: The MIT license above covers only the 20 skills written by SkynetLabs
+and the repository scaffolding (README, install scripts, catalog generator,
+manifests). 24 of the 44 skills in this repository were written by third
+parties and are included under their own licenses, which govern those folders:
+
+  garrytan/gstack (MIT, Copyright (c) 2026 Garry Tan):
+    gstack, browse, review, ship, plan-ceo-review, plan-eng-review, qa, retro,
+    setup-browser-cookies
+  JuliusBrussee/caveman (MIT at the copied version, Copyright (c) 2026 Julius Brussee):
+    caveman, caveman-commit, caveman-help, caveman-review, compress
+  2389-research/simmer (MIT, Copyright (c) 2026 2389 Research, Inc.):
+    simmer, simmer-setup, simmer-generator, simmer-judge, simmer-judge-board,
+    simmer-reflect
+  blader/humanizer (MIT, Copyright (c) 2025 Siqi Chen):
+    humanizer
+  czlonkowski/n8n-skills (MIT, Copyright (c) 2025 Romuald Członkowski):
+    n8n-skills
+  aaron-he-zhu/seo-geo-claude-skills (Apache-2.0, Aaron He Zhu):
+    seo-geo
+  muratcankoylan/ralph-wiggum-marketer (MIT as declared upstream, Muratcan Koylan):
+    ralph-wiggum-marketer
+
+Each of those folders contains the upstream license file (or, for
+ralph-wiggum-marketer, a NOTICE, because upstream ships no license file).
+See CREDITS.md for full attribution.

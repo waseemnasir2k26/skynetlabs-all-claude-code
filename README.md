@@ -2,7 +2,7 @@
 
 Claude Code skills from a one-person AI agency, in one repo: reels and video, SEO and AEO content, client delivery, code review, planning and token savings. Each skill is a folder with a `SKILL.md` that Claude loads when your request matches it.
 
-Source is MIT. 44 skills in 7 categories; 11 of them were written by other people and are included with credit (see below).
+44 skills in 7 categories. 20 were written by SkynetLabs and are MIT. The other 24 were written by other people and are included under their own licences, with credit (see below).
 
 ## Install
 
@@ -45,7 +45,19 @@ Full list with one-line descriptions: [CATALOG.md](CATALOG.md). It is generated 
 
 ## Third-party skills
 
-`gstack`, `browse`, the six `simmer` skills, `n8n-skills`, `seo-geo` and `ralph-wiggum-marketer` were written by other authors and keep their own licenses. Details and authors are in [CREDITS.md](CREDITS.md). The repo MIT license covers the SkynetLabs-original skills and the scaffolding only.
+24 of the 44 skills were written by other authors and keep their own licences:
+
+| Upstream | Licence | Skills |
+|---|---|---|
+| [garrytan/gstack](https://github.com/garrytan/gstack) | MIT | gstack, browse, review, ship, plan-ceo-review, plan-eng-review, qa, retro, setup-browser-cookies |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | MIT (at the copied version) | caveman, caveman-commit, caveman-help, caveman-review, compress |
+| [2389-research/simmer](https://github.com/2389-research/simmer) | MIT | simmer, simmer-setup, simmer-generator, simmer-judge, simmer-judge-board, simmer-reflect |
+| [blader/humanizer](https://github.com/blader/humanizer) | MIT | humanizer |
+| [czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) | MIT | n8n-skills |
+| [aaron-he-zhu/seo-geo-claude-skills](https://github.com/aaron-he-zhu/seo-geo-claude-skills) | Apache-2.0 | seo-geo |
+| [muratcankoylan/ralph-wiggum-marketer](https://github.com/muratcankoylan/ralph-wiggum-marketer) | MIT (declared) | ralph-wiggum-marketer |
+
+Each of these folders carries the upstream licence file (`ralph-wiggum-marketer` carries a `NOTICE` instead, because upstream ships no licence file). Copyright holders, per-skill detail and how the other 20 skills were checked are in [CREDITS.md](CREDITS.md). The MIT licence at the root of this repo covers the 20 SkynetLabs skills and the scaffolding only.
 
 ## Know before you use
 
