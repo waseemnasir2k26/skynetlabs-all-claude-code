@@ -14,7 +14,11 @@ DEST="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
 mkdir -p "$DEST"
 
 # collect leaf skill dirs: skills/<category>/<skill>
-mapfile -t ALL < <(find "$SKILLS_SRC" -mindepth 2 -maxdepth 2 -type d | sort)
+# (read loop instead of mapfile: mapfile needs bash 4, stock macOS ships bash 3.2)
+ALL=()
+while IFS= read -r dir; do
+  ALL+=("$dir")
+done < <(find "$SKILLS_SRC" -mindepth 2 -maxdepth 2 -type d | sort)
 
 WANT=("$@")
 installed=0
